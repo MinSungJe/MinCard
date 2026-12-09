@@ -81,7 +81,7 @@
     "id": 14,
     "name": "Death",
     "imageURL": "https://upload.wikimedia.org/wikipedia/commons/d/d7/RWS_Tarot_13_Death.jpg",
-    "rarity": "rare"
+    "rarity": "epic"
   },
   {
     "id": 15,
@@ -105,13 +105,13 @@
     "id": 18,
     "name": "The Star",
     "imageURL": "https://upload.wikimedia.org/wikipedia/commons/d/db/RWS_Tarot_17_Star.jpg",
-    "rarity": "rare"
+    "rarity": "legendary"
   },
   {
     "id": 19,
     "name": "The Moon",
     "imageURL": "https://upload.wikimedia.org/wikipedia/commons/7/7f/RWS_Tarot_18_Moon.jpg",
-    "rarity": "rare"
+    "rarity": "unique"
   },
   {
     "id": 20,

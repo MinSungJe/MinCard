@@ -13,6 +13,20 @@ export default meta;
 
 type Story = StoryObj<typeof meta>;
 
+const rarities: Card['rarity'][] = ['normal', 'rare', 'epic', 'unique', 'legendary'];
+
+export const HologramTiers: Story = {
+  parameters: { layout: 'fullscreen' },
+  args: {
+    cards: rarities.map((rarity, index) => ({
+      id: index + 1,
+      name: 'The Star',
+      imageURL: 'https://upload.wikimedia.org/wikipedia/commons/d/db/RWS_Tarot_17_Star.jpg',
+      rarity,
+    })),
+  },
+};
+
 export const Default: Story = {
   args: {
     cards: [

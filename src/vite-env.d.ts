@@ -4,5 +4,5 @@ interface Card {
   id: number;
   name: string;
   imageURL: string;
-  rarity: 'epic' | 'rare' | 'normal';
+  rarity: 'normal' | 'rare' | 'epic' | 'unique' | 'legendary';
 }

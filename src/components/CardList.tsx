@@ -21,31 +21,27 @@ const NameTitle = styled.p`
   font-weight: bold;
 `;
 
-const EpicMark = styled.p`
+const rarityMarks = {
+  normal: { label: '노말', background: '#686868', color: '#fff' },
+  rare: { label: '레어', background: '#3bb761', color: '#092314' },
+  epic: { label: '에픽', background: '#c92c42', color: '#fff' },
+  unique: {
+    label: '유니크',
+    background: 'linear-gradient(110deg, #9ce0d7, #c9b3ee)',
+    color: '#23344e',
+  },
+  legendary: {
+    label: '레전더리',
+    background: 'linear-gradient(110deg, #d98a26, #fff0a4 48%, #e7a238)',
+    color: '#3d2208',
+  },
+} satisfies Record<Card['rarity'], { label: string; background: string; color: string }>;
+
+const RarityMark = styled.p`
   font-size: 1.2rem;
   text-align: center;
   padding: 2px 5px;
   border-radius: 5px;
-  color: white;
-  background: #ec2d2d;
-`;
-
-const RareMark = styled.p`
-  font-size: 1.2rem;
-  text-align: center;
-  padding: 2px 5px;
-  border-radius: 5px;
-  color: white;
-  background: #44cf6e;
-`;
-
-const NormalMark = styled.p`
-  font-size: 1.2rem;
-  text-align: center;
-  padding: 0px 5px;
-  border-radius: 5px;
-  color: white;
-  background: #aaa;
 `;
 
 interface CardListProps {
@@ -55,18 +51,14 @@ interface CardListProps {
 export default function CardList({ cards }: CardListProps) {
   return (
     <Container>
-      {cards.map(({ name, imageURL, rarity }, i) => {
+      {cards.map(({ id, name, imageURL, rarity }) => {
+        const { label, background, color } = rarityMarks[rarity] ?? rarityMarks.normal;
+
         return (
-          <CardContainer>
+          <CardContainer key={id}>
             <NameTitle>{name}</NameTitle>
-            <Card key={i} src={imageURL} rarity={rarity} />
-            {rarity === 'epic' ? (
-              <EpicMark>에픽</EpicMark>
-            ) : rarity === 'rare' ? (
-              <RareMark>레어</RareMark>
-            ) : (
-              <NormalMark>노말</NormalMark>
-            )}
+            <Card src={imageURL} rarity={rarity} />
+            <RarityMark style={{ background, color }}>{label}</RarityMark>
           </CardContainer>
         );
       })}

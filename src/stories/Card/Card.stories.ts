@@ -33,3 +33,17 @@ export const Epic: Story = {
     rarity: 'epic',
   },
 };
+
+export const Unique: Story = {
+  args: {
+    src: 'https://upload.wikimedia.org/wikipedia/commons/7/7f/RWS_Tarot_18_Moon.jpg',
+    rarity: 'unique',
+  },
+};
+
+export const Legendary: Story = {
+  args: {
+    src: 'https://upload.wikimedia.org/wikipedia/commons/d/db/RWS_Tarot_17_Star.jpg',
+    rarity: 'legendary',
+  },
+};
